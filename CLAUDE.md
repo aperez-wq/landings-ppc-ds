@@ -1,5 +1,7 @@
 # Sistema de diseño
-- Fuente de verdad de tokens: theme.css (Tailwind v4, @theme).
-- Usa solo tokens semánticos (bg-primary, text-text), nunca hex sueltos.
+- Fuente de verdad de tokens: theme.css (Tailwind v4, @theme). Figma replica estos tokens como variables (colecciones `global` y `semantic`).
+- Usa solo tokens semánticos (bg-bg-primary, text-text-primary, border-border-default, bg-action-primary…), nunca hex sueltos ni colores de la paleta directamente.
+- La capa de marca es `brand` (escala 50–950, por defecto blue) y las fuentes `font-body` / `font-display`. Para un cliente nuevo se sustituyen estos valores; el resto del sistema no cambia.
+- Tipografía responsive con clases de Tailwind (por ejemplo `text-4xl md:text-6xl`), no con variables.
 - Los componentes de Figma deben usar Variables, no valores manuales.
 - Archivo de Figma: https://www.figma.com/design/2gWZ3yOUNhmPjFHFeDtFXH/DS-DM---Landing-Pages
