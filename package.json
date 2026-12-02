@@ -1,0 +1,7 @@
+{
+  "name": "design-system",
+  "private": true,
+  "type": "module",
+  "scripts": { "tokens": "node scripts/build-tokens.js" },
+  "dependencies": { "tailwindcss": "^4", "culori": "^4" }
+}
