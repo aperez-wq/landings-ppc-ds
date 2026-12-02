@@ -66,9 +66,15 @@ const colorPath = (name) => {
 
 const skipped = [];
 
-// Colores
+// Colores (primero los valores reales; después los alias tipo var(--color-blue-500))
+const colorAliases = [];
 for (const [name, value] of theme) {
   if (!name.startsWith("color-")) continue;
+  const ref = value.match(/^var\(--(color-[\w-]+)\)$/);
+  if (ref) {
+    colorAliases.push([name, ref[1]]);
+    continue;
+  }
   const c = parse(value);
   if (!c) {
     skipped.push(`${name}: ${value}`);
@@ -76,10 +82,15 @@ for (const [name, value] of theme) {
   }
   put(colorPath(name), { $type: "color", $value: formatHex(c) });
 }
+for (const [name, target] of colorAliases) {
+  const tp = colorPath(target);
+  if (!has(tp)) throw new Error(`El alias --${name} apunta a {${tp.join(".")}}, que no existe`);
+  put(colorPath(name), { $type: "color", $value: `{${tp.join(".")}}` });
+}
 
 // Espaciado (en v4 es un multiplicador: --spacing)
 const base = remToPx(theme.get("spacing") ?? "0.25rem");
-const scale = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96];
+const scale = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96, 13, 30];
 put(["spacing", "px"], dim(1));
 // Figma y Tokens Studio no admiten "." en nombres: 0.5 -> 0-5
 for (const n of scale) put(["spacing", String(n).replace(".", "-")], dim(n * base));
@@ -111,6 +122,15 @@ for (const [name, value] of theme) {
 for (const [name, value] of theme) {
   const m = name.match(/^font-weight-(.+)$/);
   if (m) put(["font-weight", m[1]], { $type: "fontWeight", $value: Number(value) });
+}
+
+// Anchos de borde (Tailwind los define como utilidades: border, border-2, border-4, border-8)
+for (const n of [0, 1, 2, 4, 8]) put(["border-width", String(n)], dim(n));
+
+// Fuentes de marca (las define el proyecto: --font-body y --font-display)
+for (const k of ["body", "display"]) {
+  const v = theme.get(`font-${k}`);
+  if (v) put(["font-family", k], { $type: "fontFamily", $value: v.split(",")[0].trim().replace(/^["']|["']$/g, "") });
 }
 
 // Breakpoints
