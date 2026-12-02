@@ -3,9 +3,6 @@
 @theme {
   --color-brand-500: #4f46e5;
   --color-brand-600: #4338ca;
-  --color-neutral-50: #fafafa;
-  --color-neutral-900: #171717;
-  --radius-md: 0.5rem;
 }
 
 :root {
