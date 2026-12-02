@@ -9,12 +9,18 @@
 }
 
 :root {
-  --color-primary: var(--color-brand-500);
-  --color-surface: var(--color-neutral-50);
-  --color-text: var(--color-neutral-900);
+  --primary: var(--color-brand-500);
+  --surface: var(--color-neutral-50);
+  --text: var(--color-neutral-900);
 }
 .dark {
-  --color-primary: var(--color-brand-600);
-  --color-surface: var(--color-neutral-900);
-  --color-text: var(--color-neutral-50);
+  --primary: var(--color-brand-600);
+  --surface: var(--color-neutral-900);
+  --text: var(--color-neutral-50);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
 }
