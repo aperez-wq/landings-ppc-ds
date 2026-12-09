@@ -140,7 +140,7 @@ for (const [name, value] of theme) {
   if (m && v !== null) put(["breakpoint", m[1]], dim(v));
 }
 
-// Semánticos (claro / oscuro): variables de :root y .dark que apuntan a colores
+// Semánticos (default / inverse / brand): variables de :root, .theme-inverse y .theme-brand que apuntan a colores
 const refPath = (name) => {
   if (!name.startsWith("color-")) throw new Error(`Solo se admiten alias a colores: --${name}`);
   const p = colorPath(name);
@@ -160,9 +160,10 @@ const semantic = (text) => {
 
 const tokens = {
   global,
-  light: semantic(block(projectCss, /:root\s*\{([^}]*)\}/)),
-  dark: semantic(block(projectCss, /\.dark\s*\{([^}]*)\}/)),
-  $metadata: { tokenSetOrder: ["global", "light", "dark"] },
+  default: semantic(block(projectCss, /:root\s*\{([^}]*)\}/)),
+  inverse: semantic(block(projectCss, /\.theme-inverse\s*\{([^}]*)\}/)),
+  brand: semantic(block(projectCss, /\.theme-brand\s*\{([^}]*)\}/)),
+  $metadata: { tokenSetOrder: ["global", "default", "inverse", "brand"] },
 };
 
 fs.mkdirSync("tokens", { recursive: true });
