@@ -158,12 +158,31 @@ const semantic = (text) => {
   return out;
 };
 
+// Forma y espacio semánticos: alias a la escala global (--radius-button: var(--radius-lg), --spacing-section: calc(var(--spacing) * N))
+const shape = { radius: {}, spacing: {} };
+for (const [name, value] of theme) {
+  const r = name.match(/^radius-(.+)$/);
+  const rv = r && value.match(/^var\(--radius-([\w-]+)\)$/);
+  if (rv) {
+    if (!has(["radius", rv[1]])) throw new Error(`El token {radius.${rv[1]}} no existe`);
+    shape.radius[r[1]] = { $type: "dimension", $value: `{radius.${rv[1]}}` };
+  }
+  const s = name.match(/^spacing-(.+)$/);
+  const sv = s && value.match(/^calc\(\s*var\(--spacing\)\s*\*\s*([\d.]+)\s*\)$/);
+  if (sv) {
+    const key = String(sv[1]).replace(".", "-");
+    if (!has(["spacing", key])) throw new Error(`El token {spacing.${key}} no existe`);
+    shape.spacing[s[1]] = { $type: "dimension", $value: `{spacing.${key}}` };
+  }
+}
+
 const tokens = {
   global,
+  shape,
   default: semantic(block(projectCss, /:root\s*\{([^}]*)\}/)),
   inverse: semantic(block(projectCss, /\.theme-inverse\s*\{([^}]*)\}/)),
   brand: semantic(block(projectCss, /\.theme-brand\s*\{([^}]*)\}/)),
-  $metadata: { tokenSetOrder: ["global", "default", "inverse", "brand"] },
+  $metadata: { tokenSetOrder: ["global", "shape", "default", "inverse", "brand"] },
 };
 
 fs.mkdirSync("tokens", { recursive: true });
