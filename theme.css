@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* El modo oscuro sigue la clase .dark (no prefers-color-scheme) */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Temas: Default (:root), Inverse (.theme-inverse) y Brand (.theme-brand). Se aplican con la clase en cualquier contenedor y los tokens semánticos cambian solos */
 
 /* Capa de marca: por defecto apunta a blue; cada cliente la sustituye con sus colores y su tipografía */
 @theme {
@@ -52,7 +51,7 @@
   --scrim: var(--color-zinc-950);
 }
 
-.dark {
+.theme-inverse {
   --bg-primary: var(--color-zinc-900);
   --bg-secondary: var(--color-zinc-800);
   --bg-tertiary: var(--color-zinc-700);
@@ -81,6 +80,38 @@
   --warning-bg: var(--color-yellow-900);
   --info: var(--color-brand-300);
   --info-bg: var(--color-brand-900);
+  --scrim: var(--color-zinc-950);
+}
+
+.theme-brand {
+  --bg-primary: var(--color-brand-900);
+  --bg-secondary: var(--color-brand-800);
+  --bg-tertiary: var(--color-brand-700);
+  --bg-accent: var(--color-yellow-400);
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-brand-100);
+  --text-disabled: var(--color-zinc-300);
+  --text-link: var(--color-white);
+  --text-on-primary: var(--color-brand-900);
+  --text-on-accent: var(--color-zinc-900);
+  --border-default: var(--color-brand-700);
+  --border-strong: var(--color-brand-500);
+  --border-focus: var(--color-yellow-400);
+  --border-error: var(--color-red-300);
+  --action-primary: var(--color-white);
+  --action-primary-hover: var(--color-brand-100);
+  --action-primary-active: var(--color-brand-200);
+  --action-primary-disabled: var(--color-brand-700);
+  --action-secondary: var(--color-brand-800);
+  --action-secondary-hover: var(--color-brand-700);
+  --action-secondary-active: var(--color-brand-600);
+  --success: var(--color-green-300);
+  --success-bg: var(--color-green-900);
+  --error: var(--color-red-300);
+  --warning: var(--color-yellow-300);
+  --warning-bg: var(--color-yellow-900);
+  --info: var(--color-brand-200);
+  --info-bg: var(--color-brand-800);
   --scrim: var(--color-zinc-950);
 }
 
