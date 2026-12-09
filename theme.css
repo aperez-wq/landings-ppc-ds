@@ -17,6 +17,14 @@
   --color-brand-950: var(--color-blue-950);
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Forma y espacio con significado: cada cliente puede ajustarlos aquí */
+  --radius-button: var(--radius-lg);
+  --radius-input: var(--radius-lg);
+  --radius-tile: var(--radius-lg);
+  --radius-image: var(--radius-lg);
+  --radius-card: var(--radius-xl);
+  --spacing-section: calc(var(--spacing) * 24);
 }
 
 :root {
@@ -49,6 +57,7 @@
   --info: var(--color-brand-700);
   --info-bg: var(--color-brand-50);
   --scrim: var(--color-zinc-950);
+  --rating: var(--color-yellow-400);
 }
 
 .theme-inverse {
@@ -81,6 +90,7 @@
   --info: var(--color-brand-300);
   --info-bg: var(--color-brand-900);
   --scrim: var(--color-zinc-950);
+  --rating: var(--color-yellow-400);
 }
 
 .theme-brand {
@@ -113,6 +123,7 @@
   --info: var(--color-brand-200);
   --info-bg: var(--color-brand-800);
   --scrim: var(--color-zinc-950);
+  --rating: var(--color-yellow-400);
 }
 
 @theme inline {
@@ -145,4 +156,5 @@
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
   --color-scrim: var(--scrim);
+  --color-rating: var(--rating);
 }
